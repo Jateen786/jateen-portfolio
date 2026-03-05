@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #050a0f;
+  color: #d4eaf7;
+  font-family: 'Syne', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── HERO ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scrollPulse {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.25; }
+}
+@keyframes typeLoop {
+  0%,100% { opacity: 0; transform: translateY(8px); }
+  10%,85% { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeUp { animation: fadeUp 0.7s ease forwards; }
+
+/* ── SKILL BAR ── */
+.skill-fill { transition: width 1.3s cubic-bezier(.4,0,.2,1); }
+
+/* ── GLOW ── */
+.glow-cyan { box-shadow: 0 0 18px rgba(0,255,231,0.25); }
+.glow-purple { box-shadow: 0 0 18px rgba(139,92,246,0.25); }
+
+/* ── GLASS CARD ── */
+.glass {
+  background: rgba(13,30,46,0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid #1a3248;
+  border-radius: 8px;
+}
+
+/* ── PROJECT TOP LINE ── */
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00ffe7, #8b5cf6);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s ease;
+}
+.project-card:hover::before { transform: scaleX(1); }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #050a0f; }
+::-webkit-scrollbar-thumb { background: #1a3248; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #00ffe7; }
